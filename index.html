@@ -188,6 +188,47 @@
     .go-sobre { display: none; }
     .go-sobre:hover .arrow { transform: translateX(4px); }
 
+    /* Proyectos: tarjeta destacada con borde degradado dorado y turquesa */
+    .proyecto {
+      position: relative;
+      border-radius: 18px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(233, 213, 143, 0.6), rgba(94, 234, 212, 0.35) 40%, rgba(255, 255, 255, 0.06) 70%, rgba(233, 213, 143, 0.4));
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.38);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .proyecto:hover { transform: translateY(-3px); box-shadow: 0 20px 56px rgba(0, 0, 0, 0.48), 0 0 28px rgba(212, 175, 55, 0.18); }
+    .proyecto-in { border-radius: 17px; overflow: hidden; background: linear-gradient(160deg, #2d3135 0%, #24272b 60%, #2a2d31 100%); }
+    .proyecto-img { display: block; position: relative; aspect-ratio: 1200 / 630; overflow: hidden; background: #0c0e12; }
+    .proyecto-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .proyecto:hover .proyecto-img img { transform: scale(1.025); }
+    .proyecto-img::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(transparent, rgba(36, 39, 43, 0.85)); pointer-events: none; }
+    .proyecto-cuerpo { padding: 22px 26px 26px; }
+    .proyecto-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--oro); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .proyecto-meta .vivo { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; background: rgba(94, 234, 212, 0.12); color: var(--accent); letter-spacing: 0.06em; }
+    .proyecto-meta .vivo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .proyecto h3 { margin: 0; color: var(--heading); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .proyecto h3 a { transition: color 0.2s; }
+    .proyecto h3 a:hover, .proyecto h3 a:focus-visible { color: var(--accent); }
+    .proyecto h3 .arrow { font-size: 1.1rem; color: var(--oro); }
+    .proyecto-lema { margin: 4px 0 14px; color: var(--accent); font-weight: 500; }
+    .proyecto-cuerpo > p { margin: 0 0 12px; }
+    .proyecto-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 20px; }
+    .proyecto-cifras div { padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .proyecto-cifras dt { color: var(--oro); font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .proyecto-cifras dd { margin: 6px 0 0; color: var(--dim); font-size: 0.78rem; line-height: 1.4; }
+    .proyecto .tags { margin: 0 0 4px; }
+    .proyecto-cta { margin-top: 18px; }
+    @media (max-width: 560px) {
+      .proyecto-cuerpo { padding: 18px 18px 20px; }
+      .proyecto h3 { font-size: 1.35rem; }
+      .proyecto-cifras { grid-template-columns: 1fr; gap: 8px; }
+      .proyecto-cifras div { display: flex; align-items: baseline; gap: 12px; padding: 10px 12px; }
+      .proyecto-cifras dt { flex: 0 0 4.6rem; font-size: 1.25rem; }
+      .proyecto-cifras dd { margin: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .proyecto, .proyecto-img img { transition: none; } }
+
     /* Columna derecha */
     main section { margin-bottom: 96px; }
     .sec-title {
@@ -882,6 +923,7 @@
         <nav class="toc" aria-label="Secciones">
           <ul>
             <li><a href="#sobre-mi" class="active"><span class="line"></span>Sobre mí</a></li>
+            <li><a href="#proyectos"><span class="line"></span>Proyectos</a></li>
             <li><a href="#experiencia"><span class="line"></span>Experiencia</a></li>
             <li><a href="#educacion"><span class="line"></span>Educación</a></li>
             <li><a href="#logros"><span class="line"></span>Logros</a></li>
@@ -944,6 +986,30 @@
             </li>
           </ul>
         </div>
+      </section>
+
+      <section id="proyectos">
+        <h2 class="sec-title">Proyectos</h2>
+        <article class="proyecto">
+          <div class="proyecto-in">
+            <a class="proyecto-img" href="https://vectigal.cl" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="img/vectigal.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            </a>
+            <div class="proyecto-cuerpo">
+              <p class="proyecto-meta">Nov 2026 — Presente · Proyecto propio <span class="vivo">En línea</span></p>
+              <h3><a href="https://vectigal.cl" target="_blank" rel="noopener">Vectigal <span class="arrow" aria-hidden="true">↗</span></a></h3>
+              <p class="proyecto-lema">Clasificación arancelaria con IA para agencias de aduana de Chile</p>
+              <p>Herramienta web que sugiere el <strong>código arancelario con 3 opciones fundamentadas</strong> (regla general, nota y precedente), lee los documentos de despacho (factura, BL, packing list, póliza y certificado de origen), calcula el <strong>valor CIF</strong>, detecta tratados de libre comercio y vistos buenos, y calcula derechos, IVA e impuestos adicionales. El agente de aduana revisa y decide.</p>
+              <dl class="proyecto-cifras">
+                <div><dt>94 %</dt><dd>de las veces, el código correcto está entre las 3 opciones</dd></div>
+                <div><dt>68 / 72</dt><dd>resoluciones anticipadas de la Aduana de Chile acertadas</dd></div>
+                <div><dt>3</dt><dd>opciones justificadas por cada ítem de la factura</dd></div>
+              </dl>
+              <ul class="tags"><li>Inteligencia artificial</li><li>Comercio exterior</li><li>Aduanas</li><li>Producto web</li></ul>
+              <a class="cta proyecto-cta" href="https://vectigal.cl" target="_blank" rel="noopener">Visitar vectigal.cl <span>↗</span></a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section id="experiencia">
@@ -2145,7 +2211,7 @@
 
       // Secciones que se ven en cada opcion del menu: Sobre mi termina con el material, Material
       // termina con la calculadora, y la calculadora se ve sola.
-      const SOBRE_MI = ['sobre-mi', 'experiencia', 'educacion', 'logros', 'habilidades'];
+      const SOBRE_MI = ['sobre-mi', 'proyectos', 'experiencia', 'educacion', 'logros', 'habilidades'];
       const PAGINAS = {
         'sobre-mi': [...SOBRE_MI, 'material'],
         material: ['material', 'calculadora'],
