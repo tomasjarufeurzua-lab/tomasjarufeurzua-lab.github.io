@@ -105,7 +105,7 @@ el HTML → varios `<script>` al final. El código está comentado en español.
 | Sección | `id` | Contenido |
 |---|---|---|
 | Sobre mí | `sobre-mi` | 4 párrafos + "Leyendo ahora" (Toxic Data, Nexus) |
-| Proyectos | `proyectos` | Tarjetas destacadas: **Vectigal** (vectigal.cl) y **Abyss: Last Shift** (juego en Astra Games de YC; con botón ▶ sobre la imagen) |
+| Proyectos | `proyectos` | Tarjetas destacadas, en este orden: **Abyss: Last Shift** (juego hecho con IA, Astra 6.3, para Astra Games de YC Labs; botón ▶ sobre la imagen) y **Vectigal** (vectigal.cl) |
 | Experiencia | `experiencia` | Ayudante de Álgebra Lineal (Matemática, sept 2026–hoy); Ayudante de Física (mar–ago 2026) |
 | Educación | `educacion` | USM (2025–hoy); Lycée Jean D'Alembert, Bac francés (2020–2024) |
 | Logros | `logros` | Beca Excellence-Major (AEFE), 1000 en M1 PAES, 20/20 en el Bac, certificaciones de Anthropic |
