@@ -227,7 +227,21 @@
       .proyecto-cifras dt { flex: 0 0 4.6rem; font-size: 1.25rem; }
       .proyecto-cifras dd { margin: 0; }
     }
-    @media (prefers-reduced-motion: reduce) { .proyecto, .proyecto-img img { transition: none; } }
+    .proyecto + .proyecto { margin-top: 28px; }
+    /* Botón de "jugar" sobre la imagen de un juego */
+    .proyecto-play {
+      position: absolute; top: 50%; left: 50%; z-index: 1;
+      display: grid; place-items: center;
+      width: 72px; height: 72px; margin: -36px 0 0 -36px;
+      border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(20, 22, 25, 0.55); color: #fff;
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 0 24px rgba(94, 234, 212, 0.35);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .proyecto-play svg { width: 28px; height: 28px; margin-left: 4px; }
+    .proyecto:hover .proyecto-play { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.1), 0 0 32px rgba(94, 234, 212, 0.55); }
+    @media (prefers-reduced-motion: reduce) { .proyecto, .proyecto-img img, .proyecto-play { transition: none; } }
 
     /* Columna derecha */
     main section { margin-bottom: 96px; }
@@ -1007,6 +1021,27 @@
               </dl>
               <ul class="tags"><li>Inteligencia artificial</li><li>Comercio exterior</li><li>Aduanas</li><li>Producto web</li></ul>
               <a class="cta proyecto-cta" href="https://vectigal.cl" target="_blank" rel="noopener">Visitar vectigal.cl <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="proyecto">
+          <div class="proyecto-in">
+            <a class="proyecto-img" href="https://astra-games.ycombinator.com/g/abyss-last-shift-pw" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="img/abyss.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+              <span class="proyecto-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+            </a>
+            <div class="proyecto-cuerpo">
+              <p class="proyecto-meta">Juego de navegador · Astra Games de Y Combinator <span class="vivo">Jugable</span></p>
+              <h3><a href="https://astra-games.ycombinator.com/g/abyss-last-shift-pw" target="_blank" rel="noopener">Abyss: Last Shift <span class="arrow" aria-hidden="true">↗</span></a></h3>
+              <p class="proyecto-lema">Shooter 3D que se juega directo en el navegador, hecho con IA</p>
+              <p>Sobrevive oleadas de enemigos en una plataforma petrolera en alta mar, <strong>restaura la energía</strong> y escapa en una <strong>cápsula de aguas profundas</strong>. Te mueves con WASD, te deslizas, apuntas y disparas. Lo construí con <strong>Codex</strong> en decenas de iteraciones, experimentando con gráficos, física, animaciones y jugabilidad, para ver hasta dónde se puede llevar un juego de navegador combinando IA y dirección creativa propia.</p>
+              <dl class="proyecto-cifras">
+                <div><dt>3D</dt><dd>gráficos, física y animaciones en el navegador, sin instalar nada</dd></div>
+                <div><dt>IA</dt><dd>hecho con Codex en decenas de iteraciones</dd></div>
+                <div><dt>YC</dt><dd>publicado en Astra Games, de Y Combinator</dd></div>
+              </dl>
+              <ul class="tags"><li>Desarrollo de juegos</li><li>3D en el navegador</li><li>IA generativa</li></ul>
+              <a class="cta proyecto-cta" href="https://astra-games.ycombinator.com/g/abyss-last-shift-pw" target="_blank" rel="noopener">Jugar ahora <span>↗</span></a>
             </div>
           </div>
         </article>
